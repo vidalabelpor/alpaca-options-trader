@@ -1,0 +1,32 @@
+# Risk Engine Configuration
+# This file contains the hard limits that protect your capital
+# Modify these values based on your risk tolerance and account size
+
+limits:
+  # Position limits
+  max_position_size: 10  # Max contracts per position
+  max_portfolio_positions: 20  # Total open positions
+  max_symbol_concentration: 0.30  # Max 30% in one symbol
+  
+  # Greek limits
+  max_portfolio_delta: 1000.0  # Dollar delta
+  max_portfolio_gamma: 50.0
+  max_portfolio_vega: 500.0
+  max_negative_theta: -500.0  # Max daily decay
+  
+  # P&L limits
+  max_daily_loss: 500.0  # Daily stop loss
+  max_weekly_loss: 1000.0
+  max_drawdown: 0.20  # 20% from high water mark
+  
+  # Margin limits
+  max_margin_usage: 0.50  # 50% of available margin
+  min_excess_liquidity: 2000.0  # Cash buffer
+  
+  # Time limits
+  max_days_to_expiry: 90
+  min_days_to_expiry: 7  # No weeklies expiring < 7 days
+  
+  # Volatility limits
+  max_iv_percentile: 80.0  # Don't buy above 80th percentile
+  min_iv_percentile: 20.0  # Don't sell below 20th percentile
