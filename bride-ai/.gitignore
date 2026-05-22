@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Override the root .gitignore's Python conventions that swallow Node paths:
+!src/lib/
+!src/lib/**
+!build/
+!dist/
+!lib/
